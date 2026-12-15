@@ -38,6 +38,7 @@ endef
 define Package/minivtun-tcp/install
 	mkdir -p $(1)/usr/sbin
 	$(INSTALL_BIN) $(PKG_BUILD_DIR)/src/minivtun $(1)/usr/sbin/minivtun-tcp
+	$(CP) -a files/* $(1)/
 endef
 
 define Package/minivtun-tcp/postinst
