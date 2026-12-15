@@ -95,7 +95,7 @@ do_start_wait()
 	local vt_server_port=`uci get minivtun.@minivtun[0].server_port`
 	local vt_password=`uci get minivtun.@minivtun[0].password 2>/dev/null`
 	local vt_algorithm=`uci get minivtun.@minivtun[0].algorithm 2>/dev/null`
-	local vt_local_ipaddr=`uci get minivtun.@minivtun[0].local_ipaddr2 2>/dev/null`
+	local vt_local_ipaddr=`uci get minivtun.@minivtun[0].local_ipaddr 2>/dev/null`
 	local vt_local_netmask=`uci get minivtun.@minivtun[0].local_netmask 2>/dev/null`
 	local vt_local_ip6pair=`uci get minivtun.@minivtun[0].local_ip6pair 2>/dev/null`
 	local vt_mtu=`uci get minivtun.@minivtun[0].mtu 2>/dev/null`
@@ -147,6 +147,8 @@ do_start_wait()
 		-p /var/run/minivtun-go.pid \
 		$cmd_opts -d || return 1
 
+	# minivtun-tcp requires a manual added route table
+	ip route add default dev minivtun-go table $VPN_ROUTE_TABLE metric 900 scope link
 	ip rule add fwmark $VPN_ROUTE_FWMARK table $VPN_ROUTE_TABLE
 
 	# IMPORTANT: 'rp_filter=1' will cause returned packets from
